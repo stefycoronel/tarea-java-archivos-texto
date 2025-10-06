@@ -1,0 +1,50 @@
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class TrabajoArchivosTexto {
+
+    public static void main(String[] args) {
+        
+        // =============================
+        // ESCRITURA DE ARCHIVO DE TEXTO
+        // =============================
+        try {
+            FileWriter fw = new FileWriter("mis_notas.txt");
+            PrintWriter pw = new PrintWriter(fw);
+
+            pw.println("Hoy aprendí a manejar archivos en Java.");
+            pw.println("Me doy cuenta de la importancia de cerrar los flujos.");
+            pw.println("Practicar me ayuda a comprender mejor la teoría.");
+
+            pw.close();
+            fw.close();
+
+            System.out.println("Archivo 'mis_notas.txt' creado y escrito correctamente.\n");
+
+        } catch (IOException e) {
+            System.out.println("Ocurrió un error al escribir el archivo: " + e.getMessage());
+        }
+
+        // ============================
+        // LECTURA DE ARCHIVO DE TEXTO
+        // ============================
+        try {
+            FileReader fr = new FileReader("mis_notas.txt");
+            BufferedReader br = new BufferedReader(fr);
+
+            String linea;
+            while ((linea = br.readLine()) != null) {
+                System.out.println("Nota: " + linea);
+            }
+
+            br.close();
+            fr.close();
+
+        } catch (IOException e) {
+            System.out.println("Ocurrió un error al leer el archivo: " + e.getMessage());
+        }
+    }
+}
